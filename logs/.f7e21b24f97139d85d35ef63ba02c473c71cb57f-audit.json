@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/Volumes/990Pro/liamboyle/RiderProjects/claude-md/logs/.f7e21b24f97139d85d35ef63ba02c473c71cb57f-audit.json",
+    "files": [
+        {
+            "date": 1771669651517,
+            "name": "/Volumes/990Pro/liamboyle/RiderProjects/claude-md/logs/mcp-puppeteer-2026-02-21.log",
+            "hash": "9c37f31e8478953bb584222a06158c52847baef520ce5012cbb16db839300eac"
+        }
+    ],
+    "hashType": "sha256"
+}
