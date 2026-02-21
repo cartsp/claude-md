@@ -23,7 +23,8 @@
     <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
   </ItemGroup>
 
-  <Target Name="EnsureNodeJsInstalled" BeforeTargets="BuildSpa" Condition="!Exists('$(SpaRoot)node_modules')">
+  <!-- Install npm dependencies if needed -->
+  <Target Name="EnsureNpmDependencies" BeforeTargets="BuildSpa" Condition="!Exists('$(SpaRoot)node_modules')">
     <Exec Command="node --version" ContinueOnError="true">
       <Output TaskParameter="ExitCode" PropertyName="NodeExitCode" />
     </Exec>
@@ -32,9 +33,14 @@
     <Exec WorkingDirectory="$(SpaRoot)" Command="npm install" />
   </Target>
 
-  <Target Name="BuildSpa" BeforeTargets="BeforePublish" Condition="'$(Configuration)' == 'Release'">
+  <!-- Build SPA before every build (skip with /p:SkipSpaBuild=true) -->
+  <Target Name="BuildSpa" BeforeTargets="BeforeBuild" Condition="'$(SkipSpaBuild)' != 'true'">
     <Message Importance="high" Text="Building React SPA..." />
     <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build" />
+  </Target>
+
+  <!-- Copy SPA to wwwroot on publish -->
+  <Target Name="CopySpaToWwwroot" AfterTargets="BuildSpa" Condition="'$(Configuration)' == 'Release'">
     <Message Importance="high" Text="Copying SPA files to wwwroot..." />
     <ItemGroup>
       <SpaDistFiles Include="$(SpaRoot)dist/**/*" />
